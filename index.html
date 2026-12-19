@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kangafile - send files directly, no upload</title>
+<meta name="description" content="Pick files, share a code or link, and they travel straight from your browser to the other person's. Nothing is stored on a server.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%20%20%20%3Ctitle%3EKangafile%3C%2Ftitle%3E%20%20%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230e6b6e%22%2F%3E%20%20%20%3C%21--%20tail%20--%3E%20%20%20%3Cpath%20d%3D%22M43%2054c6%201%2010-1%2012-5%22%20fill%3D%22none%22%20stroke%3D%22%23f2b544%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%2F%3E%20%20%20%3C%21--%20ears%20--%3E%20%20%20%3Cellipse%20cx%3D%2222.5%22%20cy%3D%2212%22%20rx%3D%224.2%22%20ry%3D%229.5%22%20fill%3D%22%23f2b544%22%20transform%3D%22rotate%28-16%2022.5%2012%29%22%2F%3E%20%20%20%3Cellipse%20cx%3D%2241.5%22%20cy%3D%2212%22%20rx%3D%224.2%22%20ry%3D%229.5%22%20fill%3D%22%23f2b544%22%20transform%3D%22rotate%2816%2041.5%2012%29%22%2F%3E%20%20%20%3Cellipse%20cx%3D%2222.8%22%20cy%3D%2213%22%20rx%3D%221.9%22%20ry%3D%226%22%20fill%3D%22%230e6b6e%22%20transform%3D%22rotate%28-16%2022.8%2013%29%22%2F%3E%20%20%20%3Cellipse%20cx%3D%2241.2%22%20cy%3D%2213%22%20rx%3D%221.9%22%20ry%3D%226%22%20fill%3D%22%230e6b6e%22%20transform%3D%22rotate%2816%2041.2%2013%29%22%2F%3E%20%20%20%3C%21--%20body%20--%3E%20%20%20%3Cpath%20d%3D%22M18.5%2058c0-14%205-26%2013.5-26s13.5%2012%2013.5%2026z%22%20fill%3D%22%23f2b544%22%2F%3E%20%20%20%3C%21--%20head%20--%3E%20%20%20%3Ccircle%20cx%3D%2232%22%20cy%3D%2224%22%20r%3D%2210.5%22%20fill%3D%22%23f2b544%22%2F%3E%20%20%20%3Cellipse%20cx%3D%2232%22%20cy%3D%2228.5%22%20rx%3D%225.6%22%20ry%3D%224.2%22%20fill%3D%22%23ffe3ae%22%2F%3E%20%20%20%3Ccircle%20cx%3D%2228%22%20cy%3D%2222.5%22%20r%3D%221.7%22%20fill%3D%22%2312262e%22%2F%3E%20%20%20%3Ccircle%20cx%3D%2236%22%20cy%3D%2222.5%22%20r%3D%221.7%22%20fill%3D%22%2312262e%22%2F%3E%20%20%20%3Cellipse%20cx%3D%2232%22%20cy%3D%2227%22%20rx%3D%222%22%20ry%3D%221.5%22%20fill%3D%22%2312262e%22%2F%3E%20%20%20%3C%21--%20document%20in%20the%20pouch%20--%3E%20%20%20%3Cg%3E%20%20%20%20%20%3Crect%20x%3D%2226.5%22%20y%3D%2238%22%20width%3D%2211%22%20height%3D%2214%22%20rx%3D%221.6%22%20fill%3D%22%23ffffff%22%2F%3E%20%20%20%20%20%3Cpath%20d%3D%22M34.3%2038l3.2%203.2h-3.2z%22%20fill%3D%22%23bcd6d8%22%2F%3E%20%20%20%20%20%3Cpath%20d%3D%22M29%2043.5h6M29%2046.5h6%22%20stroke%3D%22%230e6b6e%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%2F%3E%20%20%20%3C%2Fg%3E%20%20%20%3C%21--%20pouch%20front%20--%3E%20%20%20%3Cpath%20d%3D%22M22.5%2047c3%202.8%206.2%204.2%209.5%204.2s6.5-1.4%209.5-4.2c-.4%204.8-1.4%208.6-3%2011H25.5c-1.6-2.4-2.6-6.2-3-11z%22%20fill%3D%22%23d98e1f%22%2F%3E%20%20%20%3C%21--%20paws%20on%20the%20pouch%20--%3E%20%20%20%3Cellipse%20cx%3D%2221.8%22%20cy%3D%2245%22%20rx%3D%222.6%22%20ry%3D%224%22%20fill%3D%22%23f2b544%22%20transform%3D%22rotate%2818%2021.8%2045%29%22%2F%3E%20%20%20%3Cellipse%20cx%3D%2242.2%22%20cy%3D%2245%22%20rx%3D%222.6%22%20ry%3D%224%22%20fill%3D%22%23f2b544%22%20transform%3D%22rotate%28-18%2042.2%2045%29%22%2F%3E%20%20%20%3C%21--%20feet%20--%3E%20%20%20%3Cellipse%20cx%3D%2224%22%20cy%3D%2259%22%20rx%3D%225%22%20ry%3D%222.4%22%20fill%3D%22%23f2b544%22%2F%3E%20%20%20%3Cellipse%20cx%3D%2240%22%20cy%3D%2259%22%20rx%3D%225%22%20ry%3D%222.4%22%20fill%3D%22%23f2b544%22%2F%3E%20%3C%2Fsvg%3E%20">
+<style>
+:root{
+  --bg:#eef3f6; --card:#ffffff; --ink:#12262e; --muted:#4d6570; --line:#d3dee3;
+  --soft:#e2ebef; --accent:#0e6b6e; --accent-ink:#ffffff; --amber:#e8a020;
+  --focus:#0e6b6e; --danger:#b3261e; --ok:#177245;
+  --shadow:0 18px 40px rgba(18,38,46,.12);
+}
+[data-theme=dark]{
+  --bg:#0d1b20; --card:#15262c; --ink:#e8f1f3; --muted:#a7bcc2; --line:#2a4048;
+  --soft:#1d333b; --accent:#2aa5a8; --accent-ink:#06282a; --amber:#f2b544;
+  --focus:#f2b544; --danger:#ff9d97; --ok:#7fd6a8;
+  --shadow:0 18px 40px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.55 "Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;
+  -webkit-tap-highlight-color:transparent;
+}
+::selection{background:var(--amber);color:#12262e}
+main{max-width:680px;margin:0 auto;padding:28px 18px 40px}
+header{display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0;margin-right:auto}
+.logo{width:46px;height:46px;flex:0 0 auto;border-radius:13px}
+h1{font-size:30px;line-height:1.1;margin:0;font-weight:800;letter-spacing:-.02em}
+.tag{margin:2px 0 0;color:var(--muted);font-size:14px}
+.headbtns{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.ghbtn{
+  display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;
+  border:1px solid var(--line);border-radius:8px;background:var(--card);
+  color:var(--ink);text-decoration:none;font-size:13px;font-weight:600;
+}
+.ghbtn svg{width:15px;height:15px}
+.ghbtn .star{width:13px;height:13px;color:var(--amber)}
+.ghbtn:hover{border-color:var(--muted)}
+.toggle-switch{position:relative;display:inline-block;width:46px;height:26px;flex:0 0 auto}
+.toggle-input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.toggle-label{position:absolute;inset:0;border-radius:13px;background:var(--soft);border:1px solid var(--line);cursor:pointer;transition:background-color .4s ease,border-color .4s ease;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.toggle-label:before{content:'';position:absolute;top:2px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--card);box-shadow:0 2px 5px rgba(0,0,0,.2);transition:transform .4s ease}
+.toggle-input:checked+.toggle-label{background:var(--accent);border-color:var(--accent)}
+.toggle-input:checked+.toggle-label:before{transform:translateX(18px);background:#fff}
+[data-theme=dark] .toggle-input:checked+.toggle-label:before{background:#0d1b20}
+.toggle-input:focus-visible+.toggle-label{outline:3px solid var(--focus);outline-offset:2px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:22px;margin-top:22px}
+.tabs{display:flex;background:var(--soft);border-radius:12px;padding:4px;gap:4px}
+.tabs button{
+  flex:1;border:0;background:transparent;color:var(--muted);font:inherit;font-weight:700;
+  padding:9px 10px;border-radius:9px;cursor:pointer;touch-action:manipulation;user-select:none;
+}
+.tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 2px 8px rgba(18,38,46,.14)}
+.panel{margin-top:20px}
+.panel[hidden]{display:none}
+
+.drop{
+  border:2px dashed var(--line);border-radius:14px;padding:34px 16px;text-align:center;
+  cursor:pointer;transition:border-color .2s ease,background-color .2s ease;user-select:none;
+}
+.drop:hover,.drop:focus-visible{border-color:var(--accent);outline:none}
+.drop.over{border-color:var(--amber);background:var(--soft)}
+.drop .big{font-size:19px;font-weight:750}
+.drop .small{color:var(--muted);font-size:14px;margin-top:4px}
+.dots{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:14px}
+.dots i{width:13px;height:13px;border-radius:50%;background:var(--amber)}
+.dots i:last-child{background:var(--accent)}
+.dots span{width:44px;border-top:4px dotted var(--muted);border-radius:2px}
+
+ul.files{list-style:none;margin:16px 0 0;padding:0}
+ul.files li{
+  display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);
+  border-radius:11px;margin-top:8px;font-size:14px;
+}
+ul.files .name{font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+ul.files .size{color:var(--muted);margin-left:auto;flex:0 0 auto;font-variant-numeric:tabular-nums}
+ul.files .state{color:var(--ok);font-weight:700;flex:0 0 auto}
+ul.files button.remove{
+  border:0;background:transparent;color:var(--muted);font-size:18px;line-height:1;
+  cursor:pointer;padding:4px 6px;border-radius:7px;flex:0 0 auto;
+}
+ul.files button.remove:hover{color:var(--danger)}
+ul.files a.save{
+  flex:0 0 auto;background:var(--accent);color:var(--accent-ink);text-decoration:none;
+  font-weight:700;padding:6px 12px;border-radius:8px;font-size:13px;
+}
+.total{color:var(--muted);font-size:14px;margin-top:12px}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;
+  background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:750;
+  padding:13px 20px;border-radius:12px;touch-action:manipulation;user-select:none;
+}
+.btn:hover{filter:brightness(1.07)}
+.btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--muted);filter:none}
+.btn.wide{width:100%;margin-top:18px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.row .btn{flex:1}
+
+.room{margin-top:20px;border-top:1px solid var(--line);padding-top:20px;text-align:center}
+.room[hidden]{display:none}
+.code{
+  font:800 44px/1.1 ui-monospace,"SF Mono",Consolas,monospace;letter-spacing:.14em;
+  margin:4px 0 2px;
+}
+.room .hint{color:var(--muted);font-size:14px}
+.linkrow{display:flex;gap:8px;margin-top:16px}
+.linkrow input{
+  flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;background:var(--bg);
+  color:var(--ink);font:inherit;font-size:14px;padding:10px 12px;
+}
+#qr{display:flex;justify-content:center;margin-top:18px}
+#qr img,#qr canvas,#qr table{background:#fff;padding:10px;border-radius:12px;border:1px solid var(--line)}
+
+.codein{display:flex;gap:8px}
+.codein input{
+  flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--bg);
+  color:var(--ink);font:800 22px/1.2 ui-monospace,"SF Mono",Consolas,monospace;
+  letter-spacing:.18em;text-transform:uppercase;padding:12px 14px;text-align:center;
+}
+.codein input::placeholder{color:var(--muted);opacity:.6}
+input:focus-visible{outline:3px solid var(--focus);outline-offset:1px}
+
+.progress{margin-top:20px}
+.progress[hidden]{display:none}
+.bar{height:10px;border-radius:6px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;width:100%;background:var(--amber);border-radius:6px;transform-origin:left;transform:scaleX(0);transition:transform .25s ease}
+.plabel{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-top:7px;font-variant-numeric:tabular-nums}
+
+.status{margin-top:18px;font-size:15px;min-height:1.55em}
+.status.err{color:var(--danger);font-weight:650}
+.status.ok{color:var(--ok);font-weight:650}
+.note{color:var(--muted);font-size:14px;margin-top:18px}
+footer{text-align:center;color:var(--muted);font-size:14px;margin-top:26px}
+footer a{color:inherit;font-weight:650}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+@media (max-width:520px){
+  main{padding-top:20px}
+  h1{font-size:26px}
+  .tag{font-size:13px}
+  .logo{width:42px;height:42px}
+  .ghbtn{padding:0 8px;font-size:0;gap:4px}
+  .toggle-switch{width:44px;height:25px}
+  .toggle-label:before{width:19px;height:19px}
+  .toggle-input:checked+.toggle-label:before{transform:translateX(17px)}
+  .card{padding:16px}
+  .code{font-size:36px}
+  .codein{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><title>Kangafile</title> <rect width="64" height="64" rx="14" fill="#0e6b6e"/> <path d="M43 54c6 1 10-1 12-5" fill="none" stroke="#f2b544" stroke-width="4.5" stroke-linecap="round"/> <ellipse cx="22.5" cy="12" rx="4.2" ry="9.5" fill="#f2b544" transform="rotate(-16 22.5 12)"/> <ellipse cx="41.5" cy="12" rx="4.2" ry="9.5" fill="#f2b544" transform="rotate(16 41.5 12)"/> <ellipse cx="22.8" cy="13" rx="1.9" ry="6" fill="#0e6b6e" transform="rotate(-16 22.8 13)"/> <ellipse cx="41.2" cy="13" rx="1.9" ry="6" fill="#0e6b6e" transform="rotate(16 41.2 13)"/> <path d="M18.5 58c0-14 5-26 13.5-26s13.5 12 13.5 26z" fill="#f2b544"/> <circle cx="32" cy="24" r="10.5" fill="#f2b544"/> <ellipse cx="32" cy="28.5" rx="5.6" ry="4.2" fill="#ffe3ae"/> <circle cx="28" cy="22.5" r="1.7" fill="#12262e"/> <circle cx="36" cy="22.5" r="1.7" fill="#12262e"/> <ellipse cx="32" cy="27" rx="2" ry="1.5" fill="#12262e"/> <g> <rect x="26.5" y="38" width="11" height="14" rx="1.6" fill="#ffffff"/> <path d="M34.3 38l3.2 3.2h-3.2z" fill="#bcd6d8"/> <path d="M29 43.5h6M29 46.5h6" stroke="#0e6b6e" stroke-width="1.7" stroke-linecap="round"/> </g> <path d="M22.5 47c3 2.8 6.2 4.2 9.5 4.2s6.5-1.4 9.5-4.2c-.4 4.8-1.4 8.6-3 11H25.5c-1.6-2.4-2.6-6.2-3-11z" fill="#d98e1f"/> <ellipse cx="21.8" cy="45" rx="2.6" ry="4" fill="#f2b544" transform="rotate(18 21.8 45)"/> <ellipse cx="42.2" cy="45" rx="2.6" ry="4" fill="#f2b544" transform="rotate(-18 42.2 45)"/> <ellipse cx="24" cy="59" rx="5" ry="2.4" fill="#f2b544"/> <ellipse cx="40" cy="59" rx="5" ry="2.4" fill="#f2b544"/></svg>
+      <div>
+        <h1>Kangafile</h1>
+        <p class="tag">Files ride in the pouch, straight to the other browser. No upload.</p>
+      </div>
+    </div>
+    <div class="headbtns">
+      <a class="ghbtn" href="https://github.com/kaileyventures/kangafile" target="_blank" rel="noopener" aria-label="Star Kangafile on GitHub" title="Star on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><svg class="star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.95 6.26 6.55.72-4.87 4.5 1.32 6.45L12 17.2l-5.95 3.23 1.32-6.45-4.87-4.5 6.55-.72z"/></svg>Star</a>
+      <div class="toggle-switch"><input class="toggle-input" id="toggle" type="checkbox" aria-label="Dark theme"><label class="toggle-label" for="toggle" title="Switch theme"></label></div>
+    </div>
+  </header>
+
+  <section class="card">
+    <div class="tabs" role="tablist" aria-label="Send or receive">
+      <button id="tabSend" role="tab" aria-selected="true">Send</button>
+      <button id="tabRecv" role="tab" aria-selected="false">Receive</button>
+    </div>
+
+    <div class="panel" id="panelSend">
+      <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose files to send">
+        <div class="dots" aria-hidden="true"><i></i><span></span><i></i></div>
+        <div class="big">Drop files here, or tap to choose</div>
+        <div class="small">One file or many. They stay on this device until the other person connects.</div>
+      </div>
+      <input type="file" id="picker" multiple hidden>
+      <ul class="files" id="sendList"></ul>
+      <p class="total" id="sendTotal" hidden></p>
+      <button class="btn wide" id="createBtn" disabled>Create link</button>
+
+      <div class="room" id="room" hidden>
+        <div class="hint">Share this code, link, or QR. Keep this page open.</div>
+        <div class="code" id="roomCode"></div>
+        <div class="linkrow">
+          <input id="roomLink" readonly aria-label="Share link">
+          <button class="btn ghost" id="copyLink">Copy</button>
+        </div>
+        <div id="qr" aria-label="QR code for the share link"></div>
+        <div class="row">
+          <button class="btn ghost" id="shareBtn">Share</button>
+          <button class="btn ghost" id="stopBtn">Stop sharing</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="panelRecv" hidden>
+      <div class="codein">
+        <input id="codeInput" maxlength="6" placeholder="ABC123" aria-label="Room code" autocomplete="off" autocapitalize="characters" spellcheck="false">
+        <button class="btn" id="connectBtn">Connect</button>
+      </div>
+      <p class="note">Type the code you were given, or open the shared link. You will see the file list before anything downloads.</p>
+      <ul class="files" id="recvList"></ul>
+      <div class="row" id="acceptRow" hidden>
+        <button class="btn" id="acceptBtn">Accept files</button>
+        <button class="btn ghost" id="declineBtn">Decline</button>
+      </div>
+    </div>
+
+    <div class="progress" id="progress" hidden>
+      <div class="bar"><i id="barFill"></i></div>
+      <div class="plabel"><span id="pText"></span><span id="pPct"></span></div>
+    </div>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+    <div class="row" id="cancelRow" hidden>
+      <button class="btn ghost" id="cancelBtn">Cancel transfer</button>
+    </div>
+  </section>
+
+  <p class="note">Both of you need this page open at the same time. Files travel directly between your browsers and are not stored on any server. Only the connection handshake uses a small public broker.</p>
+  <footer>Developed by <a href="https://yallahhabibi.is-a.dev/" target="_blank" rel="noopener">Yallah Habibi</a></footer>
+</main>
+
+<script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const root = document.documentElement;
+
+/* theme */
+function setTheme(t){
+  root.dataset.theme = t;
+  $('toggle').checked = t === 'dark';
+  try { localStorage.setItem('kangafile-theme', t); } catch (e) {}
+}
+(function initTheme(){
+  let saved = null;
+  try { saved = localStorage.getItem('kangafile-theme'); } catch (e) {}
+  setTheme(saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+})();
+$('toggle').addEventListener('change', e => setTheme(e.target.checked ? 'dark' : 'light'));
+
+/* helpers */
+const CODE_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+const CHUNK = 64 * 1024;
+function makeCode(){
+  const a = new Uint8Array(6);
+  crypto.getRandomValues(a);
+  return [...a].map(b => CODE_CHARS[b % CODE_CHARS.length]).join('');
+}
+function fmtSize(n){
+  if (n < 1024) return n + ' B';
+  const u = ['KB','MB','GB','TB'];
+  let i = -1;
+  do { n /= 1024; i++; } while (n >= 1024 && i < u.length - 1);
+  return n.toFixed(n >= 100 ? 0 : 1) + ' ' + u[i];
+}
+function setStatus(msg, kind){
+  const s = $('status');
+  s.textContent = msg || '';
+  s.className = 'status' + (kind ? ' ' + kind : '');
+}
+function showProgress(done, total, label){
+  const box = $('progress');
+  if (!total) { box.hidden = true; return; }
+  box.hidden = false;
+  const pct = Math.min(100, Math.round(done / total * 100));
+  $('barFill').style.transform = 'scaleX(' + (done / total) + ')';
+  $('pText').textContent = label + '  ' + fmtSize(done) + ' of ' + fmtSize(total);
+  $('pPct').textContent = pct + '%';
+}
+function hideProgress(){ $('progress').hidden = true; }
+
+/* Optional self-hosted broker: ?broker=host:port (used for local testing too). */
+function peerOptions(){
+  const b = new URLSearchParams(location.search).get('broker');
+  if (!b) return {};
+  const [host, port] = b.split(':');
+  return { host, port: Number(port) || 443, path: '/', secure: host !== 'localhost' && host !== '127.0.0.1' };
+}
+const peerId = code => 'kangafile-' + code.toLowerCase();
+
+/* tabs */
+function showTab(send){
+  $('tabSend').setAttribute('aria-selected', send);
+  $('tabRecv').setAttribute('aria-selected', !send);
+  $('panelSend').hidden = !send;
+  $('panelRecv').hidden = send;
+}
+$('tabSend').onclick = () => showTab(true);
+$('tabRecv').onclick = () => showTab(false);
+
+/* ---------- sender ---------- */
+let sendFiles = [];
+let peer = null, conn = null, sharing = false, transferring = false, cancelled = false;
+
+function renderSendList(){
+  const ul = $('sendList');
+  ul.textContent = '';
+  sendFiles.forEach((f, i) => {
+    const li = document.createElement('li');
+    const name = document.createElement('span');
+    name.className = 'name'; name.textContent = f.name; name.title = f.name;
+    const size = document.createElement('span');
+    size.className = 'size'; size.textContent = fmtSize(f.size);
+    const rm = document.createElement('button');
+    rm.className = 'remove'; rm.textContent = '×';
+    rm.setAttribute('aria-label', 'Remove ' + f.name);
+    rm.onclick = () => { sendFiles.splice(i, 1); renderSendList(); };
+    li.append(name, size, rm);
+    ul.append(li);
+  });
+  const total = sendFiles.reduce((s, f) => s + f.size, 0);
+  $('sendTotal').hidden = !sendFiles.length;
+  $('sendTotal').textContent = sendFiles.length
+    ? sendFiles.length + (sendFiles.length === 1 ? ' file, ' : ' files, ') + fmtSize(total) + ' in total'
+    : '';
+  $('createBtn').disabled = !sendFiles.length || sharing;
+}
+function addFiles(list){
+  for (const f of list) sendFiles.push(f);
+  renderSendList();
+}
+$('drop').onclick = () => $('picker').click();
+$('drop').onkeydown = e => {
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('picker').click(); }
+};
+$('picker').onchange = e => { addFiles(e.target.files); e.target.value = ''; };
+['dragenter','dragover'].forEach(ev => $('drop').addEventListener(ev, e => {
+  e.preventDefault(); $('drop').classList.add('over');
+}));
+['dragleave','drop'].forEach(ev => $('drop').addEventListener(ev, e => {
+  e.preventDefault(); $('drop').classList.remove('over');
+}));
+$('drop').addEventListener('drop', e => addFiles(e.dataTransfer.files));
+
+$('createBtn').onclick = () => startSharing(makeCode(), 0);
+
+function startSharing(code, attempt){
+  if (typeof Peer === 'undefined') {
+    setStatus('The connection library did not load. Check your internet and refresh.', 'err');
+    return;
+  }
+  sharing = true;
+  renderSendList();
+  setStatus('Creating your link...');
+  peer = new Peer(peerId(code), peerOptions());
+
+  peer.on('open', () => {
+    const link = location.origin + location.pathname + '?room=' + code;
+    $('roomCode').textContent = code;
+    $('roomLink').value = link;
+    $('room').hidden = false;
+    $('qr').textContent = '';
+    if (typeof QRCode !== 'undefined') {
+      new QRCode($('qr'), { text: link, width: 176, height: 176, correctLevel: QRCode.CorrectLevel.M });
+    }
+    setStatus('Waiting for the other person to connect...');
+  });
+
+  peer.on('connection', c => {
+    if (conn && conn.open) { c.on('open', () => { c.send({ type: 'busy' }); setTimeout(() => c.close(), 300); }); return; }
+    conn = c;
+    wireSenderConn();
+  });
+
+  peer.on('error', err => {
+    if (err.type === 'unavailable-id' && attempt < 5) {
+      peer.destroy();
+      startSharing(makeCode(), attempt + 1);
+      return;
+    }
+    setStatus(peerErrorText(err), 'err');
+    stopSharing(false);
+  });
+}
+
+function wireSenderConn(){
+  conn.on('open', () => setStatus('Connected. Waiting for them to accept...'));
+  conn.on('data', async data => {
+    if (!data || typeof data !== 'object') return;
+    if (data.type === 'hello') {
+      conn.send({
+        type: 'manifest',
+        files: sendFiles.map(f => ({ name: f.name, size: f.size, mime: f.type || 'application/octet-stream' }))
+      });
+    } else if (data.type === 'accept' && !transferring) {
+      await sendAll();
+    } else if (data.type === 'decline') {
+      setStatus('They declined the files. The link is still open for someone else.', 'err');
+      conn.close(); conn = null;
+    }
+  });
+  conn.on('close', () => {
+    if (transferring && !cancelled) setStatus('Connection closed during transfer.', 'err');
+    conn = null;
+  });
+  conn.on('error', () => setStatus('Connection problem. Ask them to reconnect.', 'err'));
+}
+
+async function sendAll(){
+  transferring = true; cancelled = false;
+  $('cancelRow').hidden = false;
+  const total = sendFiles.reduce((s, f) => s + f.size, 0);
+  let sent = 0;
+  try {
+    for (let i = 0; i < sendFiles.length; i++) {
+      const f = sendFiles[i];
+      conn.send({ type: 'file-start', index: i });
+      const buf = await f.arrayBuffer();
+      for (let off = 0; off < buf.byteLength; off += CHUNK) {
+        if (cancelled || !conn || !conn.open) throw new Error('cancelled');
+        conn.send(buf.slice(off, off + CHUNK));
+        sent += Math.min(CHUNK, buf.byteLength - off);
+        showProgress(sent, total, 'Sending');
+        const dc = conn.dataChannel;
+        while (dc && dc.bufferedAmount > 4 * 1024 * 1024) {
+          if (cancelled || !conn.open) throw new Error('cancelled');
+          await new Promise(r => setTimeout(r, 40));
+        }
+      }
+      conn.send({ type: 'file-end', index: i });
+    }
+    conn.send({ type: 'done' });
+    showProgress(total, total, 'Sent');
+    setStatus('All files sent. You can stop sharing now.', 'ok');
+  } catch (e) {
+    if (cancelled) setStatus('Transfer cancelled.', 'err');
+    else setStatus('Transfer stopped. The connection was lost.', 'err');
+    hideProgress();
+  }
+  transferring = false;
+  $('cancelRow').hidden = true;
+}
+
+function stopSharing(announce = true){
+  cancelled = true; transferring = false; sharing = false;
+  if (conn) { try { conn.close(); } catch (e) {} conn = null; }
+  if (peer) { try { peer.destroy(); } catch (e) {} peer = null; }
+  $('room').hidden = true;
+  $('cancelRow').hidden = true;
+  hideProgress();
+  renderSendList();
+  if (announce) setStatus('Sharing stopped. The code no longer works.');
+}
+$('stopBtn').onclick = () => stopSharing(true);
+$('cancelBtn').onclick = () => {
+  cancelled = true;
+  if (conn) { try { conn.send({ type: 'cancel' }); } catch (e) {} }
+};
+$('copyLink').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText($('roomLink').value);
+    $('copyLink').textContent = 'Copied';
+    setTimeout(() => $('copyLink').textContent = 'Copy', 1600);
+  } catch (e) {
+    $('roomLink').select();
+    setStatus('Copy did not work here. The link is selected, copy it manually.', 'err');
+  }
+};
+$('shareBtn').onclick = async () => {
+  const link = $('roomLink').value;
+  const text = 'Open this link to get my files on Kangafile. Code: ' + $('roomCode').textContent;
+  if (navigator.share) {
+    try { await navigator.share({ title: 'Kangafile', text, url: link }); return; }
+    catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  try {
+    await navigator.clipboard.writeText(text + '\n' + link);
+    setStatus('Share text copied. Paste it anywhere.', 'ok');
+  } catch (e) {
+    setStatus('Sharing did not work here. Copy the link above instead.', 'err');
+  }
+};
+
+/* ---------- receiver ---------- */
+let recvPeer = null, recvConn = null, incoming = [], recvState = null, recvCancelled = false;
+
+function renderRecvList(doneIdx){
+  const ul = $('recvList');
+  ul.textContent = '';
+  incoming.forEach((f, i) => {
+    const li = document.createElement('li');
+    const name = document.createElement('span');
+    name.className = 'name'; name.textContent = f.name; name.title = f.name;
+    const size = document.createElement('span');
+    size.className = 'size'; size.textContent = fmtSize(f.size);
+    li.append(name, size);
+    if (f.url) {
+      const a = document.createElement('a');
+      a.className = 'save'; a.href = f.url; a.download = f.name; a.textContent = 'Save';
+      li.append(a);
+    } else if (doneIdx && doneIdx.has(i)) {
+      const s = document.createElement('span');
+      s.className = 'state'; s.textContent = 'Done';
+      li.append(s);
+    }
+    ul.append(li);
+  });
+}
+
+$('connectBtn').onclick = () => connectTo($('codeInput').value.trim().toUpperCase());
+$('codeInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') connectTo($('codeInput').value.trim().toUpperCase());
+});
+
+function connectTo(code){
+  if (!/^[A-Z0-9]{6}$/.test(code)) {
+    setStatus('Type the 6 character code you were given.', 'err');
+    return;
+  }
+  if (typeof Peer === 'undefined') {
+    setStatus('The connection library did not load. Check your internet and refresh.', 'err');
+    return;
+  }
+  cleanupReceiver();
+  incoming = []; renderRecvList();
+  $('acceptRow').hidden = true;
+  hideProgress();
+  setStatus('Connecting...');
+  $('connectBtn').disabled = true;
+
+  recvPeer = new Peer(peerOptions());
+  recvPeer.on('open', () => {
+    recvConn = recvPeer.connect(peerId(code), { reliable: true });
+    wireReceiverConn();
+  });
+  recvPeer.on('error', err => {
+    $('connectBtn').disabled = false;
+    if (err.type === 'peer-unavailable') {
+      setStatus('Nobody is waiting with that code. Check the code, and ask them to keep their page open.', 'err');
+    } else {
+      setStatus(peerErrorText(err), 'err');
+    }
+  });
+}
+
+function wireReceiverConn(){
+  let opened = false;
+  const openTimer = setTimeout(() => {
+    if (!opened) {
+      $('connectBtn').disabled = false;
+      setStatus('Could not connect. Check the code, and ask them to keep their page open.', 'err');
+    }
+  }, 20000);
+
+  recvConn.on('open', () => {
+    opened = true;
+    clearTimeout(openTimer);
+    $('connectBtn').disabled = false;
+    setStatus('Connected. Getting the file list...');
+    recvConn.send({ type: 'hello' });
+  });
+
+  recvConn.on('data', data => {
+    if (data instanceof ArrayBuffer || ArrayBuffer.isView(data) || data instanceof Blob) {
+      onChunk(data);
+      return;
+    }
+    if (!data || typeof data !== 'object') return;
+    if (data.type === 'busy') {
+      setStatus('That code is already sharing with someone else. Try again in a bit.', 'err');
+    } else if (data.type === 'manifest') {
+      incoming = data.files.map(f => ({ ...f, url: null }));
+      renderRecvList();
+      const total = incoming.reduce((s, f) => s + f.size, 0);
+      setStatus(incoming.length + (incoming.length === 1 ? ' file' : ' files') + ', ' + fmtSize(total) + ' in total. Accept to start downloading.');
+      $('acceptRow').hidden = false;
+    } else if (data.type === 'file-start') {
+      recvState.current = data.index;
+      recvState.chunks = [];
+      recvState.fileGot = 0;
+    } else if (data.type === 'file-end') {
+      finishFile(data.index);
+    } else if (data.type === 'done') {
+      showProgress(recvState.total, recvState.total, 'Received');
+      setStatus('All files received. Tap Save on each file if it did not download on its own.', 'ok');
+      $('cancelRow').hidden = true;
+    } else if (data.type === 'cancel') {
+      setStatus('The other side cancelled the transfer.', 'err');
+      hideProgress();
+      $('cancelRow').hidden = true;
+    }
+  });
+
+  recvConn.on('close', () => {
+    clearTimeout(openTimer);
+    $('connectBtn').disabled = false;
+    if (recvState && !recvState.finished && !recvCancelled) {
+      setStatus('Connection closed. Anything already saved is fine, the rest did not arrive.', 'err');
+      hideProgress();
+      $('cancelRow').hidden = true;
+    }
+  });
+  recvConn.on('error', () => {
+    $('connectBtn').disabled = false;
+    setStatus('Connection problem. Try connecting again.', 'err');
+  });
+}
+
+$('acceptBtn').onclick = () => {
+  if (!recvConn || !recvConn.open) return;
+  $('acceptRow').hidden = true;
+  recvCancelled = false;
+  recvState = {
+    current: -1, chunks: [], fileGot: 0, got: 0, finished: false,
+    total: incoming.reduce((s, f) => s + f.size, 0),
+    done: new Set()
+  };
+  $('cancelRow').hidden = false;
+  showProgress(0, recvState.total, 'Receiving');
+  setStatus('Receiving...');
+  recvConn.send({ type: 'accept' });
+};
+$('declineBtn').onclick = () => {
+  if (recvConn && recvConn.open) recvConn.send({ type: 'decline' });
+  $('acceptRow').hidden = true;
+  setStatus('Declined. Nothing was downloaded.');
+  cleanupReceiver();
+};
+
+async function onChunk(data){
+  if (!recvState || recvState.current < 0) return;
+  const buf = data instanceof Blob ? await data.arrayBuffer()
+    : ArrayBuffer.isView(data) ? data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength)
+    : data;
+  recvState.chunks.push(buf);
+  recvState.fileGot += buf.byteLength;
+  recvState.got += buf.byteLength;
+  showProgress(recvState.got, recvState.total, 'Receiving');
+}
+
+function finishFile(index){
+  const f = incoming[index];
+  if (!f || !recvState) return;
+  const blob = new Blob(recvState.chunks, { type: f.mime || 'application/octet-stream' });
+  f.url = URL.createObjectURL(blob);
+  recvState.done.add(index);
+  if (index === incoming.length - 1) recvState.finished = true;
+  renderRecvList(recvState.done);
+  const a = document.createElement('a');
+  a.href = f.url; a.download = f.name;
+  document.body.append(a); a.click(); a.remove();
+}
+
+function cleanupReceiver(){
+  if (recvConn) { try { recvConn.close(); } catch (e) {} recvConn = null; }
+  if (recvPeer) { try { recvPeer.destroy(); } catch (e) {} recvPeer = null; }
+  recvState = null;
+}
+
+function peerErrorText(err){
+  switch (err && err.type) {
+    case 'network': return 'Network problem. Check your internet and try again.';
+    case 'server-error': return 'The connection broker is having trouble. Try again in a minute.';
+    case 'browser-incompatible': return 'This browser cannot do direct transfers. Try a recent Chrome, Edge, Firefox, or Safari.';
+    case 'ssl-unavailable': return 'Secure connection is not available here. Open the page over https.';
+    default: return 'Something went wrong while connecting. Try again.';
+  }
+}
+
+/* deep link: ?room=CODE */
+(function fromLink(){
+  const code = new URLSearchParams(location.search).get('room');
+  if (code && /^[A-Za-z0-9]{6}$/.test(code)) {
+    showTab(false);
+    $('codeInput').value = code.toUpperCase();
+    connectTo(code.toUpperCase());
+  }
+})();
+</script>
+</body>
+</html>
