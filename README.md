@@ -2,6 +2,8 @@
 
 # Kangafile
 
+Live: https://kangafile.kailey.prod.page
+
 Send files straight from your browser to the other person. No upload, no account, nothing stored on a server. Like a kangaroo carries its joey, Kangafile carries your files in its pouch, browser to browser.
 
 Pick one file or many, tap Create link, and share the code, link, or QR. The other person opens it, sees the file list, accepts, and the files travel directly between the two browsers. Both of you need the page open at the same time.
