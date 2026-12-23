@@ -108,6 +108,13 @@ ul.files a.save{
 .btn.wide{width:100%;margin-top:18px}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .row .btn{flex:1}
+dialog.allow{
+  border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);
+  box-shadow:var(--shadow);padding:24px;max-width:min(420px,calc(100vw - 36px));width:100%;
+}
+dialog.allow::backdrop{background:rgba(6,24,29,.55)}
+dialog.allow h2{margin:0 0 8px;font-size:21px;line-height:1.25}
+dialog.allow p{margin:0;color:var(--muted);font-size:15px}
 
 .room{margin-top:20px;border-top:1px solid var(--line);padding-top:20px;text-align:center}
 .room[hidden]{display:none}
@@ -209,11 +216,14 @@ footer a{color:inherit;font-weight:650}
           <button class="btn ghost" id="shareBtn">Share</button>
           <button class="btn ghost" id="stopBtn">Stop sharing</button>
         </div>
-        <p class="note" id="allowText" hidden>Someone is trying to connect. Only allow it if this is the person you shared the code with. They cannot see your file names until you allow.</p>
-        <div class="row" id="allowRow" hidden>
-          <button class="btn" id="allowBtn">Allow connection</button>
-          <button class="btn ghost" id="blockBtn">Block</button>
-        </div>
+        <dialog class="allow" id="allowDialog" aria-labelledby="allowTitle">
+          <h2 id="allowTitle">Someone is trying to connect</h2>
+          <p>Only allow it if this is the person you shared the code with. They cannot see your file names until you allow.</p>
+          <div class="row">
+            <button class="btn" id="allowBtn">Allow connection</button>
+            <button class="btn ghost" id="blockBtn">Block</button>
+          </div>
+        </dialog>
       </div>
     </div>
 
@@ -241,7 +251,7 @@ footer a{color:inherit;font-weight:650}
   </section>
 
   <p class="note">Both of you need this page open at the same time. Files travel directly between your browsers and are not stored on any server. Only the connection handshake uses a small public broker.</p>
-  <footer>Kangafile v4. Developed by <a href="https://yallahhabibi.is-a.dev/" target="_blank" rel="noopener">Yallah Habibi</a></footer>
+  <footer>Kangafile v5. Developed by <a href="https://yallahhabibi.is-a.dev/" target="_blank" rel="noopener">Yallah Habibi</a></footer>
 </main>
 
 <script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js" integrity="sha384-x0YgkOr/3UOZP2CRDxGW9e0Q+2Qjyr3uJrm4xU32Y7ZCNAo7Cc7bjhrZMi/dwczu" crossorigin="anonymous"></script>
@@ -436,8 +446,8 @@ async function startSharing(code, attempt){
 }
 
 function hideAllow(){
-  $('allowRow').hidden = true;
-  $('allowText').hidden = true;
+  const d = $('allowDialog');
+  if (d.open) d.close();
   if (allowTimer) { clearTimeout(allowTimer); allowTimer = null; }
 }
 function blockPending(){
@@ -468,6 +478,7 @@ $('allowBtn').onclick = () => {
   setStatus('Connected. Waiting for them to accept...');
 };
 $('blockBtn').onclick = blockPending;
+$('allowDialog').addEventListener('cancel', e => { e.preventDefault(); blockPending(); });
 
 function wireSenderConn(){
   conn.on('open', () => setStatus('Someone connected. Allow or block them below.'));
@@ -486,8 +497,9 @@ function wireSenderConn(){
       }
       connectAttempts.push(now);
       pendingConn = conn;
-      $('allowText').hidden = false;
-      $('allowRow').hidden = false;
+      const d = $('allowDialog');
+      if (!d.open) d.showModal();
+      $('allowBtn').focus();
       setStatus('Someone is trying to connect. Allow only if you shared the code with them.');
       allowTimer = setTimeout(blockPending, 60000);
     } else if (data.type === 'accept' && !transferring && !pendingConn) {
