@@ -241,7 +241,7 @@ footer a{color:inherit;font-weight:650}
   </section>
 
   <p class="note">Both of you need this page open at the same time. Files travel directly between your browsers and are not stored on any server. Only the connection handshake uses a small public broker.</p>
-  <footer>Developed by <a href="https://yallahhabibi.is-a.dev/" target="_blank" rel="noopener">Yallah Habibi</a></footer>
+  <footer>Kangafile v3. Developed by <a href="https://yallahhabibi.is-a.dev/" target="_blank" rel="noopener">Yallah Habibi</a></footer>
 </main>
 
 <script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js" integrity="sha384-x0YgkOr/3UOZP2CRDxGW9e0Q+2Qjyr3uJrm4xU32Y7ZCNAo7Cc7bjhrZMi/dwczu" crossorigin="anonymous"></script>
@@ -631,10 +631,22 @@ function connectTo(code){
 
 function wireReceiverConn(){
   let opened = false;
+  const iceTypes = {};
+  const pc = recvConn.peerConnection;
+  if (pc) {
+    pc.addEventListener('icecandidate', e => {
+      if (!e.candidate) return;
+      const parts = e.candidate.candidate.split(' ');
+      const type = parts[7] || 'unknown';
+      iceTypes[type] = (iceTypes[type] || 0) + 1;
+    });
+  }
   const openTimer = setTimeout(() => {
     if (!opened) {
       $('connectBtn').disabled = false;
-      setStatus('Could not connect. The code was found, but the direct link between the browsers did not open. This is usually a firewall or network block. Try again, or put both devices on the same Wi-Fi, or switch the phone to mobile data.', 'err');
+      const cand = Object.entries(iceTypes).map(([k, v]) => k + ' ' + v).join(', ') || 'none';
+      const state = pc ? pc.iceConnectionState : 'unknown';
+      setStatus('Could not connect. The code was found, but the direct link between the browsers did not open. This is usually a firewall or network block. Try again, or put both devices on the same Wi-Fi, or switch the phone to mobile data. (ICE: ' + state + ', candidates: ' + cand + ')', 'err');
     }
   }, 30000);
 
