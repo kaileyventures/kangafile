@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kangafile - send files directly, no upload</title>
 <meta name="description" content="Pick files, share a code or link, and they travel straight from your browser to the other person's. Nothing is stored on a server.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com https://cdnjs.cloudflare.com 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src https: wss:; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%20%20%20%3Ctitle%3EKangafile%3C%2Ftitle%3E%20%20%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230e6b6e%22%2F%3E%20%20%20%3C%21--%20tail%20--%3E%20%20%20%3Cpath%20d%3D%22M43%2054c6%201%2010-1%2012-5%22%20fill%3D%22none%22%20stroke%3D%22%23f2b544%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%2F%3E%20%20%20%3C%21--%20ears%20--%3E%20%20%20%3Cellipse%20cx%3D%2222.5%22%20cy%3D%2212%22%20rx%3D%224.2%22%20ry%3D%229.5%22%20fill%3D%22%23f2b544%22%20transform%3D%22rotate%28-16%2022.5%2012%29%22%2F%3E%20%20%20%3Cellipse%20cx%3D%2241.5%22%20cy%3D%2212%22%20rx%3D%224.2%22%20ry%3D%229.5%22%20fill%3D%22%23f2b544%22%20transform%3D%22rotate%2816%2041.5%2012%29%22%2F%3E%20%20%20%3Cellipse%20cx%3D%2222.8%22%20cy%3D%2213%22%20rx%3D%221.9%22%20ry%3D%226%22%20fill%3D%22%230e6b6e%22%20transform%3D%22rotate%28-16%2022.8%2013%29%22%2F%3E%20%20%20%3Cellipse%20cx%3D%2241.2%22%20cy%3D%2213%22%20rx%3D%221.9%22%20ry%3D%226%22%20fill%3D%22%230e6b6e%22%20transform%3D%22rotate%2816%2041.2%2013%29%22%2F%3E%20%20%20%3C%21--%20body%20--%3E%20%20%20%3Cpath%20d%3D%22M18.5%2058c0-14%205-26%2013.5-26s13.5%2012%2013.5%2026z%22%20fill%3D%22%23f2b544%22%2F%3E%20%20%20%3C%21--%20head%20--%3E%20%20%20%3Ccircle%20cx%3D%2232%22%20cy%3D%2224%22%20r%3D%2210.5%22%20fill%3D%22%23f2b544%22%2F%3E%20%20%20%3Cellipse%20cx%3D%2232%22%20cy%3D%2228.5%22%20rx%3D%225.6%22%20ry%3D%224.2%22%20fill%3D%22%23ffe3ae%22%2F%3E%20%20%20%3Ccircle%20cx%3D%2228%22%20cy%3D%2222.5%22%20r%3D%221.7%22%20fill%3D%22%2312262e%22%2F%3E%20%20%20%3Ccircle%20cx%3D%2236%22%20cy%3D%2222.5%22%20r%3D%221.7%22%20fill%3D%22%2312262e%22%2F%3E%20%20%20%3Cellipse%20cx%3D%2232%22%20cy%3D%2227%22%20rx%3D%222%22%20ry%3D%221.5%22%20fill%3D%22%2312262e%22%2F%3E%20%20%20%3C%21--%20document%20in%20the%20pouch%20--%3E%20%20%20%3Cg%3E%20%20%20%20%20%3Crect%20x%3D%2226.5%22%20y%3D%2238%22%20width%3D%2211%22%20height%3D%2214%22%20rx%3D%221.6%22%20fill%3D%22%23ffffff%22%2F%3E%20%20%20%20%20%3Cpath%20d%3D%22M34.3%2038l3.2%203.2h-3.2z%22%20fill%3D%22%23bcd6d8%22%2F%3E%20%20%20%20%20%3Cpath%20d%3D%22M29%2043.5h6M29%2046.5h6%22%20stroke%3D%22%230e6b6e%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%2F%3E%20%20%20%3C%2Fg%3E%20%20%20%3C%21--%20pouch%20front%20--%3E%20%20%20%3Cpath%20d%3D%22M22.5%2047c3%202.8%206.2%204.2%209.5%204.2s6.5-1.4%209.5-4.2c-.4%204.8-1.4%208.6-3%2011H25.5c-1.6-2.4-2.6-6.2-3-11z%22%20fill%3D%22%23d98e1f%22%2F%3E%20%20%20%3C%21--%20paws%20on%20the%20pouch%20--%3E%20%20%20%3Cellipse%20cx%3D%2221.8%22%20cy%3D%2245%22%20rx%3D%222.6%22%20ry%3D%224%22%20fill%3D%22%23f2b544%22%20transform%3D%22rotate%2818%2021.8%2045%29%22%2F%3E%20%20%20%3Cellipse%20cx%3D%2242.2%22%20cy%3D%2245%22%20rx%3D%222.6%22%20ry%3D%224%22%20fill%3D%22%23f2b544%22%20transform%3D%22rotate%28-18%2042.2%2045%29%22%2F%3E%20%20%20%3C%21--%20feet%20--%3E%20%20%20%3Cellipse%20cx%3D%2224%22%20cy%3D%2259%22%20rx%3D%225%22%20ry%3D%222.4%22%20fill%3D%22%23f2b544%22%2F%3E%20%20%20%3Cellipse%20cx%3D%2240%22%20cy%3D%2259%22%20rx%3D%225%22%20ry%3D%222.4%22%20fill%3D%22%23f2b544%22%2F%3E%20%3C%2Fsvg%3E%20">
 <style>
 :root{
@@ -207,6 +209,11 @@ footer a{color:inherit;font-weight:650}
           <button class="btn ghost" id="shareBtn">Share</button>
           <button class="btn ghost" id="stopBtn">Stop sharing</button>
         </div>
+        <p class="note" id="allowText" hidden>Someone is trying to connect. Only allow it if this is the person you shared the code with. They cannot see your file names until you allow.</p>
+        <div class="row" id="allowRow" hidden>
+          <button class="btn" id="allowBtn">Allow connection</button>
+          <button class="btn ghost" id="blockBtn">Block</button>
+        </div>
       </div>
     </div>
 
@@ -237,8 +244,8 @@ footer a{color:inherit;font-weight:650}
   <footer>Developed by <a href="https://yallahhabibi.is-a.dev/" target="_blank" rel="noopener">Yallah Habibi</a></footer>
 </main>
 
-<script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js" integrity="sha384-x0YgkOr/3UOZP2CRDxGW9e0Q+2Qjyr3uJrm4xU32Y7ZCNAo7Cc7bjhrZMi/dwczu" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" integrity="sha384-3zSEDfvllQohrq0PHL1fOXJuC/jSOO34H46t6UQfobFOmxE5BpjjaIJY5F2/bMnU" crossorigin="anonymous"></script>
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
@@ -329,6 +336,9 @@ $('tabRecv').onclick = () => showTab(false);
 /* ---------- sender ---------- */
 let sendFiles = [];
 let peer = null, conn = null, sharing = false, transferring = false, cancelled = false;
+/* abuse protection: sender must allow each connection before the file list
+   is shared, attempts are rate limited, repeated blocks start a cooldown */
+let pendingConn = null, connectAttempts = [], declineCount = 0, cooldownUntil = 0, allowTimer = null;
 
 function renderSendList(){
   const ul = $('sendList');
@@ -395,7 +405,7 @@ function startSharing(code, attempt){
   });
 
   peer.on('connection', c => {
-    if (conn && conn.open) { c.on('open', () => { c.send({ type: 'busy' }); setTimeout(() => c.close(), 300); }); return; }
+    if ((conn && conn.open) || pendingConn) { c.on('open', () => { c.send({ type: 'busy' }); setTimeout(() => c.close(), 300); }); return; }
     conn = c;
     wireSenderConn();
   });
@@ -411,16 +421,62 @@ function startSharing(code, attempt){
   });
 }
 
+function hideAllow(){
+  $('allowRow').hidden = true;
+  $('allowText').hidden = true;
+  if (allowTimer) { clearTimeout(allowTimer); allowTimer = null; }
+}
+function blockPending(){
+  const c = pendingConn;
+  hideAllow();
+  pendingConn = null;
+  declineCount++;
+  if (declineCount >= 3) cooldownUntil = Date.now() + 120000;
+  if (c) {
+    try { c.send({ type: 'connection-declined' }); } catch (e) {}
+    setTimeout(() => { try { c.close(); } catch (e) {} }, 300);
+    if (conn === c) conn = null;
+  }
+  setStatus(cooldownUntil > Date.now()
+    ? 'Blocked. Too many connection attempts, new connections are paused for 2 minutes.'
+    : 'Blocked that connection. The link is still open for the right person.', 'err');
+}
+$('allowBtn').onclick = () => {
+  const c = pendingConn;
+  if (!c) return;
+  hideAllow();
+  pendingConn = null;
+  declineCount = 0;
+  c.send({
+    type: 'manifest',
+    files: sendFiles.map(f => ({ name: f.name, size: f.size, mime: f.type || 'application/octet-stream' }))
+  });
+  setStatus('Connected. Waiting for them to accept...');
+};
+$('blockBtn').onclick = blockPending;
+
 function wireSenderConn(){
-  conn.on('open', () => setStatus('Connected. Waiting for them to accept...'));
+  conn.on('open', () => setStatus('Someone connected. Allow or block them below.'));
   conn.on('data', async data => {
     if (!data || typeof data !== 'object') return;
     if (data.type === 'hello') {
-      conn.send({
-        type: 'manifest',
-        files: sendFiles.map(f => ({ name: f.name, size: f.size, mime: f.type || 'application/octet-stream' }))
-      });
-    } else if (data.type === 'accept' && !transferring) {
+      const now = Date.now();
+      connectAttempts = connectAttempts.filter(t => now - t < 60000);
+      if (now < cooldownUntil || connectAttempts.length >= 5) {
+        const c = conn;
+        try { c.send({ type: 'busy' }); } catch (e) {}
+        setTimeout(() => { try { c.close(); } catch (e) {} }, 300);
+        if (conn === c) conn = null;
+        setStatus('Too many connection attempts. New connections are paused for a bit.', 'err');
+        return;
+      }
+      connectAttempts.push(now);
+      pendingConn = conn;
+      $('allowText').hidden = false;
+      $('allowRow').hidden = false;
+      setStatus('Someone is trying to connect. Allow only if you shared the code with them.');
+      allowTimer = setTimeout(blockPending, 60000);
+    } else if (data.type === 'accept' && !transferring && !pendingConn) {
       await sendAll();
     } else if (data.type === 'decline') {
       setStatus('They declined the files. The link is still open for someone else.', 'err');
@@ -429,6 +485,7 @@ function wireSenderConn(){
   });
   conn.on('close', () => {
     if (transferring && !cancelled) setStatus('Connection closed during transfer.', 'err');
+    if (pendingConn === conn) { pendingConn = null; hideAllow(); }
     conn = null;
   });
   conn.on('error', () => setStatus('Connection problem. Ask them to reconnect.', 'err'));
@@ -471,6 +528,7 @@ async function sendAll(){
 
 function stopSharing(announce = true){
   cancelled = true; transferring = false; sharing = false;
+  pendingConn = null; hideAllow();
   if (conn) { try { conn.close(); } catch (e) {} conn = null; }
   if (peer) { try { peer.destroy(); } catch (e) {} peer = null; }
   $('room').hidden = true;
@@ -584,7 +642,7 @@ function wireReceiverConn(){
     opened = true;
     clearTimeout(openTimer);
     $('connectBtn').disabled = false;
-    setStatus('Connected. Getting the file list...');
+    setStatus('Connected. Waiting for the sender to allow the connection...');
     recvConn.send({ type: 'hello' });
   });
 
@@ -595,7 +653,11 @@ function wireReceiverConn(){
     }
     if (!data || typeof data !== 'object') return;
     if (data.type === 'busy') {
-      setStatus('That code is already sharing with someone else. Try again in a bit.', 'err');
+      setStatus('That code is busy or paused after too many attempts. Try again in a bit.', 'err');
+    } else if (data.type === 'connection-declined') {
+      setStatus('The sender did not allow this connection.', 'err');
+      $('connectBtn').disabled = false;
+      cleanupReceiver();
     } else if (data.type === 'manifest') {
       incoming = data.files.map(f => ({ ...f, url: null }));
       renderRecvList();
