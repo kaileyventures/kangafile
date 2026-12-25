@@ -2,7 +2,7 @@
 
 # Kangafile
 
-Live: https://kaileyventures.github.io/kangafile/
+Live: https://kangafile.yallahhabibi.is-a.dev/
 
 Send files straight from your browser to the other person. No upload, no account, nothing stored on a server. Like a kangaroo carries its joey, Kangafile carries your files in its pouch, browser to browser.
 
